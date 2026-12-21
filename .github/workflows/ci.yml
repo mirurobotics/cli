@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  merge_group:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  surface-lint:
+    uses: mirurobotics/workflows/.github/workflows/surface-lint.yml@dd460a63d5a82308d4353012673d7f4a0749ad32
+    with:
+      runs-on: ubuntu-latest
